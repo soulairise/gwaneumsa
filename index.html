@@ -1,0 +1,772 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>소울라이즈 템플스테이 | 2027.1.9~10 제주 관음사</title>
+<meta name="description" content="2027년 1월 9일(토)~10일(일) 1박 2일, 제주 한라산 관음사 템플스테이(휴식형). 참가비 7만원 · 선착순 20명 · 5~6명이면 진행 · 12월 30일 마감. 소울라이즈 회원들이 관음사 템플스테이에 함께 참여합니다.">
+<style>
+/* ============================================================
+   소울라이즈 템플스테이 — 제주 관음사
+   한지 크림 · 먹빛 · 단청 청록 · 단풍 주홍
+   ============================================================ */
+
+:root{
+  --hanji:#FAF6ED;
+  --hanji-2:#F3ECDE;
+  --sand:#EFE5D2;
+  --mist:#E8EDE8;
+
+  --ink:#2F2A24;
+  --ink-2:#615A50;
+
+  --dan:#276B62;        /* 단청 청록 */
+  --dan-2:#3A8A7E;
+  --dan-soft:#E2EDE9;
+
+  --maple:#C0562B;      /* 단풍 주홍 */
+  --maple-lt:#DD8552;
+  --wood:#8A6039;
+
+  --line:rgba(47,42,36,.14);
+
+  --serif:"Nanum Myeongjo","Noto Serif KR","AppleMyungjo",serif;
+  --sans:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",-apple-system,BlinkMacSystemFont,sans-serif;
+
+  --wrap:760px;
+  --r:18px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+body{
+  font-family:var(--sans);color:var(--ink);background:var(--hanji);
+  line-height:1.65;-webkit-font-smoothing:antialiased;
+  padding-bottom:calc(86px + env(safe-area-inset-bottom));
+}
+img{max-width:100%;display:block;}
+[hidden]{display:none!important;}
+a{color:inherit;}
+.wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 20px;}
+
+/* ---------- 상단 바 ---------- */
+.topbar{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50;}
+.topbar__in{max-width:var(--wrap);margin:0 auto;padding:10px 20px;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;}
+.topbar img{height:34px;width:auto;}
+.topbar .sr{height:30px;}
+
+/* ---------- 히어로 ---------- */
+.hero{
+  position:relative;overflow:hidden;padding:34px 0 0;
+  background:
+    radial-gradient(130% 80% at 10% 0%, var(--sand) 0%, transparent 55%),
+    radial-gradient(110% 80% at 95% 10%, var(--mist) 0%, transparent 60%),
+    linear-gradient(180deg,var(--hanji-2) 0%,var(--hanji) 100%);
+}
+.mandala{position:absolute;pointer-events:none;opacity:.13;display:none;}
+@media (min-width:820px){ .mandala{display:block;top:-60px;right:-80px;width:320px;} }
+
+.eyebrow{
+  display:inline-block;font-size:.78rem;font-weight:600;letter-spacing:.05em;
+  color:var(--dan);background:var(--dan-soft);
+  border:1px solid rgba(39,107,98,.22);border-radius:14px;padding:7px 14px;line-height:1.5;
+}
+.hero h1{font-family:var(--serif);font-size:clamp(2.2rem,9vw,3.8rem);
+  line-height:1.14;font-weight:800;letter-spacing:-.02em;margin:16px 0 6px;}
+.hero h1 .l1{display:block;font-size:.55em;font-weight:700;color:var(--dan-2);margin-bottom:.26em;letter-spacing:.02em;}
+.hero h1 .l2{display:block;
+  background:linear-gradient(96deg,var(--dan) 0%,var(--wood) 55%,var(--maple) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;}
+.hero__en{font-size:.74rem;letter-spacing:.24em;color:var(--maple);font-weight:600;text-transform:uppercase;}
+.hero__tag{font-family:var(--serif);font-size:clamp(1.05rem,4.4vw,1.4rem);
+  color:var(--dan);line-height:1.6;margin-top:18px;padding-left:14px;border-left:3px solid var(--maple-lt);}
+.hero__with{display:inline-flex;align-items:center;gap:8px;margin-top:16px;
+  background:#fff;border:1px solid rgba(138,96,57,.35);border-radius:999px;
+  padding:8px 16px;font-size:.92rem;color:var(--ink-2);}
+.hero__with b{color:var(--wood);font-weight:800;}
+.hero__with::before{content:"🪷";font-size:1rem;line-height:1;}
+.hero__badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;}
+.badge{font-size:.85rem;font-weight:700;padding:7px 14px;border-radius:999px;
+  background:#fff;border:1px solid var(--line);color:var(--dan);}
+.badge--hot{background:var(--maple);border-color:var(--maple);color:#fff;}
+
+.hero__photo{
+  position:relative;margin-top:26px;border-radius:var(--r);overflow:hidden;
+  aspect-ratio:1.5;border:1px solid var(--line);
+  box-shadow:0 16px 42px rgba(47,42,36,.14);
+  background:linear-gradient(150deg,#E4DBC8 0%,#DEE6DE 100%);
+}
+/* 사진 롤링 */
+.slides{position:absolute;inset:0;}
+.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  object-position:center 50%;opacity:0;transition:opacity .9s ease;}
+.slides img.on{opacity:1;}
+.dots{position:absolute;left:0;right:0;bottom:11px;display:flex;justify-content:center;gap:7px;z-index:2;}
+.dots button{width:8px;height:8px;padding:0;border:none;border-radius:50%;cursor:pointer;
+  background:rgba(255,255,255,.5);box-shadow:0 1px 4px rgba(0,0,0,.35);
+  transition:width .25s ease, background .25s ease;}
+.dots button.on{width:22px;border-radius:99px;background:#fff;}
+.hero__cap{font-size:.76rem;color:var(--ink-2);text-align:right;margin-top:7px;
+  transition:opacity .3s ease;min-height:1.2em;}
+@media (prefers-reduced-motion:reduce){ .slides img{transition:none;} }
+
+/* ---------- 구분선 ---------- */
+.divider{display:flex;align-items:center;gap:12px;margin:40px 0 26px;}
+.divider::before,.divider::after{content:"";flex:1;height:1px;
+  background:linear-gradient(90deg,transparent,var(--wood),transparent);opacity:.5;}
+.divider svg{flex:0 0 auto;}
+
+/* ---------- 정보 플레이트 ---------- */
+.plate{background:linear-gradient(160deg,var(--dan) 0%,#1B4F48 100%);
+  color:#fff;border-radius:var(--r);padding:26px 22px;
+  box-shadow:0 10px 30px rgba(39,107,98,.22);border:1px solid rgba(221,133,82,.4);}
+.plate__date{font-family:var(--serif);font-size:clamp(1.7rem,7vw,2.4rem);
+  font-weight:800;line-height:1.25;letter-spacing:-.01em;}
+.plate__date span{font-size:.52em;font-weight:600;color:var(--maple-lt);margin-left:.3em;}
+.plate__time{font-size:clamp(1.1rem,4.8vw,1.4rem);font-weight:700;color:var(--maple-lt);margin-top:3px;}
+.plate hr{border:none;border-top:1px solid rgba(255,255,255,.18);margin:18px 0;}
+.plate__rows{display:grid;gap:12px;}
+.plate__row{display:grid;grid-template-columns:60px 1fr;gap:12px;align-items:baseline;}
+.plate__row dt{font-size:.8rem;font-weight:700;letter-spacing:.1em;color:var(--maple-lt);}
+.plate__row dd{font-size:1rem;font-weight:600;line-height:1.5;}
+.plate__row dd small{display:block;font-size:.82rem;font-weight:400;color:rgba(255,255,255,.72);margin-top:3px;}
+
+/* ---------- 섹션 ---------- */
+section{padding:8px 0;}
+.sec-title{font-family:var(--serif);font-size:clamp(1.5rem,6vw,2rem);
+  font-weight:800;color:var(--dan);letter-spacing:-.01em;margin-bottom:6px;}
+.sec-sub{font-size:.92rem;color:var(--ink-2);margin-bottom:20px;}
+
+/* 절 소개 */
+.letter{background:var(--dan-soft);border-radius:var(--r);padding:24px 20px;
+  border:1px solid rgba(39,107,98,.16);}
+.letter p{font-size:.97rem;line-height:1.85;color:#2F3D38;}
+.letter p + p{margin-top:13px;}
+.letter b{color:var(--dan);}
+.letter__quote{font-family:var(--serif);font-size:clamp(1.08rem,4.4vw,1.28rem)!important;
+  line-height:1.65!important;color:var(--maple)!important;
+  border-left:3px solid var(--maple-lt);padding-left:14px;margin:18px 0!important;}
+.relics{display:grid;gap:9px;margin-top:18px;padding-top:16px;
+  border-top:1px dashed rgba(47,42,36,.2);}
+.relic{display:flex;align-items:baseline;gap:10px;font-size:.92rem;color:var(--ink);}
+.relic b{flex:0 0 auto;font-size:.72rem;font-weight:700;letter-spacing:.04em;
+  color:#fff!important;background:var(--wood);border-radius:5px;padding:3px 8px;white-space:nowrap;}
+@media (min-width:560px){
+  .relics{grid-template-columns:repeat(3,1fr);gap:12px;}
+  .relic{flex-direction:column;gap:6px;align-items:flex-start;}
+}
+@media (min-width:820px){ .letter{padding:30px 28px;} }
+
+.cards{display:grid;gap:14px;}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px 18px;}
+.card__num{font-family:var(--serif);font-size:.78rem;font-weight:700;letter-spacing:.1em;
+  color:#fff;background:var(--maple);border-radius:999px;padding:3px 11px;
+  display:inline-block;margin-bottom:10px;}
+.card h3{font-size:1.12rem;font-weight:800;color:var(--dan);margin-bottom:7px;line-height:1.4;}
+.card p{font-size:.94rem;color:var(--ink-2);line-height:1.7;}
+.card b{color:var(--dan);}
+
+/* 법당 사진 */
+.hall{position:relative;margin-top:16px;border-radius:var(--r);overflow:hidden;
+  aspect-ratio:1.53;background:#241F1A;border:1px solid var(--line);}
+.hall img{width:100%;height:100%;object-fit:cover;}
+.hall figcaption{position:absolute;left:0;right:0;bottom:0;padding:56px 20px 18px;
+  background:linear-gradient(180deg,transparent 0%,rgba(20,16,12,.5) 45%,rgba(20,16,12,.88) 100%);
+  color:#fff;}
+.hall figcaption b{display:block;font-family:var(--serif);font-weight:800;
+  font-size:clamp(1.05rem,4.2vw,1.5rem);line-height:1.35;text-shadow:0 2px 10px rgba(0,0,0,.6);}
+.hall figcaption span{display:block;font-size:.84rem;color:rgba(255,255,255,.75);margin-top:5px;}
+@media (min-width:820px){ .hall{aspect-ratio:2.3;} .hall figcaption{padding:60px 30px 22px;} }
+
+/* 은행나무 */
+.ginkgo{display:grid;gap:0;margin-top:16px;background:#fff;
+  border:1px solid var(--line);border-radius:var(--r);overflow:hidden;}
+.ginkgo__img{aspect-ratio:1.4;background:#E4DBC8;}
+.ginkgo__img img{width:100%;height:100%;object-fit:cover;object-position:center 30%;}
+.ginkgo__b{padding:20px 18px;}
+.ginkgo__k{font-size:.75rem;font-weight:700;letter-spacing:.1em;color:var(--maple);margin-bottom:6px;}
+.ginkgo__b h3{font-family:var(--serif);font-size:1.35rem;font-weight:800;color:var(--dan);
+  margin-bottom:9px;line-height:1.35;}
+.ginkgo__b p{font-size:.94rem;color:var(--ink-2);line-height:1.75;}
+.ginkgo__b b{color:var(--dan);}
+.ginkgo__note{margin-top:11px;padding-top:11px;border-top:1px dashed var(--line);
+  font-size:.86rem!important;}
+.ginkgo__note b{color:var(--maple);}
+@media (min-width:820px){
+  .ginkgo{grid-template-columns:300px 1fr;align-items:stretch;}
+  .ginkgo__img{aspect-ratio:auto;height:100%;}
+  .ginkgo__b{padding:26px 28px;align-self:center;}
+}
+
+/* ---------- 일정표 ---------- */
+.day{margin-top:18px;}
+.day__h{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.day__n{font-family:var(--serif);font-size:1.15rem;font-weight:800;color:#fff;
+  background:var(--dan);border-radius:9px;padding:4px 13px;}
+.day__d{font-size:.88rem;font-weight:700;color:var(--ink-2);}
+.prog{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;}
+.prog__row{display:grid;grid-template-columns:104px 1fr;gap:12px;
+  padding:13px 16px;border-bottom:1px solid var(--line);align-items:baseline;}
+.prog__row:last-child{border-bottom:none;}
+.prog__row--hi{background:linear-gradient(100deg,var(--dan-soft),#F7ECE2);}
+.prog__t{font-size:.82rem;font-weight:700;color:var(--maple);white-space:nowrap;}
+.prog__n{font-size:.98rem;font-weight:700;color:var(--ink);line-height:1.45;}
+.prog__n small{display:block;font-size:.84rem;font-weight:400;color:var(--ink-2);margin-top:3px;}
+.prog__note{font-size:.8rem;color:var(--ink-2);margin-top:10px;line-height:1.6;}
+
+/* ---------- 비용 ---------- */
+.cost{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;}
+.cost__row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+  padding:15px 18px;border-bottom:1px solid var(--line);}
+.cost__row:last-child{border-bottom:none;}
+.cost__row span{font-size:.95rem;color:var(--ink-2);}
+.cost__row span small{display:block;font-size:.8rem;color:#918A7E;margin-top:2px;}
+.cost__row b{font-size:1.05rem;font-weight:700;color:var(--ink);white-space:nowrap;}
+.cost__total{background:linear-gradient(100deg,var(--dan-soft),#F7ECE2);}
+.cost__total span{font-weight:700;color:var(--dan);font-size:1rem;}
+.cost__total b{font-size:1.35rem;color:var(--dan);}
+
+/* 입금 계좌 */
+.bank{margin-top:14px;background:linear-gradient(150deg,#FFF9F2 0%,#F2F7F2 100%);
+  border:1.5px solid var(--wood);border-radius:14px;padding:18px 17px;}
+.bank__k{font-size:.75rem;font-weight:700;letter-spacing:.1em;color:var(--maple);margin-bottom:8px;}
+.bank__v b{display:block;font-family:var(--sans);font-size:1.15rem;font-weight:800;
+  color:var(--ink);letter-spacing:-.01em;line-height:1.4;}
+.bank__v span{display:block;font-size:.88rem;color:var(--ink-2);margin-top:4px;}
+.bank__copy{margin-top:13px;width:100%;background:var(--wood);color:#fff;border:none;
+  border-radius:10px;padding:12px 16px;font-family:var(--sans);font-size:.92rem;font-weight:700;
+  cursor:pointer;transition:opacity .14s ease;}
+.bank__copy:hover{opacity:.88;}
+.bank__copy.done{background:var(--dan);}
+.bank__note{font-size:.85rem;color:var(--ink-2);line-height:1.7;margin-top:13px;}
+.bank__note b{color:var(--maple);}
+
+/* ---------- 오시는 길 ---------- */
+.way{display:grid;gap:12px;}
+.wcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:17px;}
+.wcard__k{font-size:.75rem;font-weight:700;letter-spacing:.1em;color:var(--maple);margin-bottom:6px;}
+.wcard__v{font-size:1rem;font-weight:700;color:var(--ink);line-height:1.5;}
+.wcard__v small{display:block;font-size:.86rem;font-weight:400;color:var(--ink-2);margin-top:4px;line-height:1.65;}
+.wcard__split{margin-top:13px;padding-top:13px;border-top:1px solid var(--line);}
+.addr{align-self:flex-start;display:inline-flex;align-items:center;gap:9px;
+  text-decoration:none;margin-top:10px;transition:transform .16s ease;}
+.addr__t{font-size:.9rem;font-weight:700;color:var(--dan);line-height:1.5;}
+.ico{flex:0 0 auto;width:20px;height:20px;display:block;transition:transform .16s ease;}
+@media (hover:hover){
+  .addr:hover{transform:translateX(2px);}
+  .addr:hover .ico{transform:scale(1.18);}
+  .addr:hover .addr__t{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px;}
+}
+@media (hover:none){
+  .addr__t{text-decoration:underline;text-underline-offset:3px;
+    text-decoration-thickness:1.5px;text-decoration-color:rgba(39,107,98,.4);}
+}
+.addr:active{transform:scale(.97);}
+
+/* 버스 시간표 */
+.bus{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:7px;margin-top:12px;}
+.bus__t{display:flex;flex-direction:column;align-items:center;gap:1px;
+  background:var(--hanji-2);border:1px solid var(--line);border-radius:9px;
+  padding:7px 4px;font-size:.9rem;font-weight:700;color:var(--ink);}
+.bus__t i{font-style:normal;font-size:.68rem;font-weight:600;color:var(--ink-2);letter-spacing:.02em;}
+.bus__t.pick{background:var(--dan);border-color:var(--dan);color:#fff;}
+.bus__t.pick i{color:rgba(255,255,255,.8);}
+.bus__tip{font-size:.86rem;color:var(--ink-2);line-height:1.7;margin-top:12px;
+  padding-top:12px;border-top:1px dashed var(--line);}
+.bus__tip b{color:var(--dan);}
+@media (min-width:820px){ .way .wcard--bus{grid-column:1 / -1;} }
+
+.carpool{background:linear-gradient(150deg,#FFF4EC 0%,#F0F6F1 100%);
+  border:1.5px solid var(--maple-lt);border-radius:14px;padding:17px;}
+.carpool > b{display:block;font-size:1rem;font-weight:800;color:var(--maple);margin-bottom:6px;}
+.carpool p{font-size:.9rem;color:var(--ink-2);line-height:1.7;}
+.carpool p b{color:var(--maple);font-weight:700;}
+.chatbox{background:#fff;border:1px solid rgba(192,86,43,.28);border-radius:11px;
+  margin-top:14px;overflow:hidden;}
+.chatbox__row{display:grid;grid-template-columns:82px 1fr;gap:10px;align-items:baseline;
+  padding:11px 14px;border-bottom:1px solid rgba(192,86,43,.14);}
+.chatbox__row:last-child{border-bottom:none;}
+.chatbox__row span{font-size:.76rem;font-weight:700;letter-spacing:.08em;color:var(--maple);}
+.chatbox__row b{font-size:.92rem;font-weight:700;color:var(--dan);word-break:break-all;line-height:1.5;}
+.chatbox__row b.pending{color:#9A938A;font-weight:500;}
+.carpool__note{font-size:.83rem;color:var(--ink-2);margin-top:12px;line-height:1.65;}
+
+/* ---------- 준비물 ---------- */
+.pack{display:grid;gap:10px;}
+.pack__row{display:flex;gap:11px;align-items:flex-start;
+  background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;}
+.pack__ic{flex:0 0 auto;width:26px;height:26px;border-radius:8px;background:var(--dan-soft);
+  display:flex;align-items:center;justify-content:center;font-size:.9rem;}
+.pack__b b{display:block;font-size:.95rem;font-weight:700;color:var(--ink);}
+.pack__b span{font-size:.86rem;color:var(--ink-2);line-height:1.6;}
+
+/* 전면 밴드 */
+.band{position:relative;margin:34px 0 6px;border-radius:var(--r);overflow:hidden;
+  aspect-ratio:1.55;background:#241F1A;border:1px solid var(--line);}
+.band img{width:100%;height:100%;object-fit:cover;}
+.band__cap{position:absolute;left:0;right:0;bottom:0;padding:70px 22px 20px;
+  background:linear-gradient(180deg,transparent 0%,rgba(20,16,12,.55) 45%,rgba(20,16,12,.9) 100%);
+  color:#fff;}
+.band__cap b{display:block;font-family:var(--serif);font-weight:800;
+  font-size:clamp(1.1rem,4.4vw,1.7rem);line-height:1.35;text-shadow:0 2px 10px rgba(0,0,0,.6);}
+.band__cap span{display:block;font-size:.85rem;color:rgba(255,255,255,.75);margin-top:5px;}
+@media (min-width:820px){ .band{aspect-ratio:2.5;} .band__cap{padding:60px 34px 26px;} }
+
+/* ---------- 신청 ---------- */
+.apply{background:linear-gradient(160deg,#FFFCF4 0%,#F1F6F0 100%);
+  border:1.5px solid var(--dan-2);border-radius:var(--r);padding:26px 20px;text-align:center;}
+.apply h2{font-family:var(--serif);font-size:clamp(1.45rem,6vw,1.9rem);
+  font-weight:800;color:var(--dan);line-height:1.35;}
+.apply p{font-size:.95rem;color:var(--ink-2);margin-top:10px;}
+.pill{display:inline-block;margin-top:16px;background:var(--maple);color:#fff;
+  font-weight:700;font-size:.88rem;border-radius:999px;padding:7px 16px;}
+.btn{display:block;width:100%;margin-top:18px;
+  background:linear-gradient(135deg,var(--dan) 0%,var(--dan-2) 100%);
+  color:#fff;text-decoration:none;text-align:center;
+  font-size:1.1rem;font-weight:800;letter-spacing:.02em;padding:17px 20px;border-radius:14px;
+  box-shadow:0 8px 22px rgba(39,107,98,.3);transition:transform .12s ease,box-shadow .12s ease;}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(39,107,98,.36);}
+.btn--pending{background:repeating-linear-gradient(45deg,#B6AFA4,#B6AFA4 10px,#AAA398 10px,#AAA398 20px);
+  box-shadow:none;cursor:not-allowed;}
+.apply__note{font-size:.82rem;color:var(--ink-2);margin-top:14px;line-height:1.65;}
+.tbd{color:var(--maple);background:rgba(192,86,43,.08);
+  border:1px dashed rgba(192,86,43,.45);border-radius:5px;padding:1px 7px;font-weight:600;}
+
+/* ---------- 푸터 ---------- */
+footer{margin-top:44px;background:#fff;border-top:1px solid var(--line);padding:30px 0 40px;}
+.orgs{display:grid;gap:14px;}
+.org{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:baseline;}
+.org dt{font-size:.75rem;font-weight:700;letter-spacing:.1em;color:var(--maple);}
+.org dd{font-size:.9rem;line-height:1.6;color:var(--ink-2);}
+.org dd b{display:block;color:var(--ink);font-weight:700;}
+.logos{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;
+  gap:22px;margin-top:26px;padding-top:22px;border-top:1px dashed var(--line);}
+.logos img{height:44px;width:auto;}
+.logos .sr{height:40px;}
+.fine{text-align:center;font-size:.75rem;color:#9A938A;margin-top:22px;line-height:1.7;}
+
+/* ---------- 모바일 고정 CTA ---------- */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:60;
+  background:rgba(250,246,237,.94);backdrop-filter:saturate(1.4) blur(10px);
+  -webkit-backdrop-filter:saturate(1.4) blur(10px);
+  border-top:1px solid var(--line);
+  padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+  display:flex;gap:10px;align-items:center;}
+.sticky__info{flex:1 1 auto;min-width:0;}
+.sticky__d{font-size:.72rem;color:var(--maple);font-weight:700;}
+.sticky__t{font-size:.9rem;font-weight:800;color:var(--dan);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.sticky__btn{flex:0 0 auto;background:var(--dan);color:#fff;text-decoration:none;
+  font-weight:800;font-size:.95rem;padding:13px 22px;border-radius:12px;}
+
+/* ============================================================ 데스크톱 */
+@media (min-width:820px){
+  :root{--wrap:980px;}
+  body{padding-bottom:0;}
+  .sticky{display:none;}
+  .hero{padding:56px 0 0;}
+  .hero__photo{margin-top:32px;aspect-ratio:2.1;}
+  .cards{grid-template-columns:repeat(3,1fr);}
+  .plate{padding:32px 30px;}
+  .plate__rows{grid-template-columns:1fr 1fr;gap:16px 28px;}
+  .apply{padding:38px 34px;}
+  .btn{max-width:420px;margin-left:auto;margin-right:auto;}
+  .way{grid-template-columns:1fr 1fr;align-items:start;}
+  .way .carpool{grid-column:1 / -1;}
+  .pack{grid-template-columns:1fr 1fr;}
+  .orgs{grid-template-columns:1fr 1fr;}
+  section{padding:14px 0;}
+  .divider{margin:50px 0 30px;}
+  .prog__row{grid-template-columns:120px 1fr;padding:15px 22px;}
+  .days{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start;}
+}
+@media (min-width:1100px){ :root{--wrap:1040px;} }
+
+.draft{background:#2F4F4A;color:#F3ECDE;font-size:.8rem;padding:8px 16px;text-align:center;line-height:1.5}
+.draft a{color:#F6C79A}
+.prog__row--go .prog__n{color:var(--ink-2)}
+.refund{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;font-size:.9rem}
+.refund ul{margin:8px 0 0 18px}.refund li{margin:4px 0}
+.letter + .hall{margin-top:18px}
+</style>
+</head>
+<body>
+
+
+<!-- ══════════ 상단 바 ══════════ -->
+<div class="topbar">
+  <div class="topbar__in">
+    <img src="assets/logo-wdu-yoga.png" alt="원광디지털대학교 요가명상학과">
+    <img class="sr" src="assets/logo-soulrise.png" alt="SOULRISE 소울라이즈">
+  </div>
+</div>
+
+<!-- ══════════ 히어로 ══════════ -->
+<header class="hero">
+  <svg class="mandala" viewBox="0 0 200 200" fill="none" stroke="#8A6039" stroke-width="1">
+    <circle cx="100" cy="100" r="96"/><circle cx="100" cy="100" r="76"/><circle cx="100" cy="100" r="42"/>
+    <g id="p"><path d="M100 6 C120 42 120 62 100 80 C80 62 80 42 100 6Z"/></g>
+    <use href="#p" transform="rotate(45 100 100)"/><use href="#p" transform="rotate(90 100 100)"/>
+    <use href="#p" transform="rotate(135 100 100)"/><use href="#p" transform="rotate(180 100 100)"/>
+    <use href="#p" transform="rotate(225 100 100)"/><use href="#p" transform="rotate(270 100 100)"/>
+    <use href="#p" transform="rotate(315 100 100)"/>
+  </svg>
+  <div class="wrap">
+    <span class="eyebrow">요가명상학과 소울라이즈 동아리 · 새해 함께 떠나요</span>
+    <h1>
+      <span class="l1">소울라이즈 템플스테이</span>
+      <span class="l2">제주 관음사</span>
+    </h1>
+    <div class="hero__en">Gwaneumsa Temple Stay · Jeju</div>
+    <p class="hero__tag">한라산 기슭 해발 660m,<br>새해를 숨 한 번으로 엽니다</p>
+    <p class="hero__with"><span>관음사 휴식형 템플스테이 「온전히 나를 위한 쉼」에 <b>소울라이즈 회원들이 함께 참여</b>합니다</span></p>
+    <div class="hero__badges">
+      <span class="badge badge--hot">선착순 20명</span>
+      <span class="badge">1월 둘째 주말</span>
+      <span class="badge">7만원 · 회원·비회원 같음</span>
+    </div>
+
+    <div class="hero__photo" id="carousel">
+      <div class="slides">
+        <img class="on" src="assets/gw-path.jpg" alt="연등이 걸리고 양옆으로 돌부처가 줄지어 선 관음사 진입로" data-cap="돌부처가 줄지어 선 관음사 가는 길">
+        <img src="assets/gw-cave.jpg" alt="붉은 연등이 달린 관음굴 안쪽 돌길" loading="lazy" data-cap="관음굴 — 저녁 자유 시간의 명상 자리">
+        <img src="assets/gw-hall.jpg" alt="제주 관음사 대웅전" loading="lazy" data-cap="관음사 대웅전 — 새벽·저녁 예불(자율)">
+        <img src="assets/gw-view.jpg" alt="관음사에서 내려다본 제주 시내와 바다" loading="lazy" data-cap="해발 660m에서 내려다본 제주">
+      </div>
+      <div class="dots" id="dots" role="tablist" aria-label="사진 넘기기"></div>
+    </div>
+    <div class="hero__cap" id="heroCap">돌부처가 줄지어 선 관음사 가는 길</div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ══════════ 핵심 정보 ══════════ -->
+<section style="margin-top:28px">
+  <div class="plate">
+    <div class="plate__date">2027. 1. 9.<span>토요일</span></div>
+    <div class="plate__time">~ 1. 10.(일) · 1박 2일 · 토 14시 입실, 일 10시 퇴실</div>
+    <hr>
+    <dl class="plate__rows">
+      <div class="plate__row"><dt>장소</dt><dd>제주 한라산 관음사<small>제주특별자치도 제주시 산록북로 660 · 해발 660m</small></dd></div>
+      <div class="plate__row"><dt>형태</dt><dd>휴식형 템플스테이<small>관음사 「온전히 나를 위한 쉼」 그대로 · 예불은 자율, 공양 시간만 지켜 주세요 · 방 배정은 절에서</small></dd></div>
+      <div class="plate__row"><dt>참가비</dt><dd>7만원<small>절에 직접 냅니다 · 숙박 · 저녁과 아침 공양 · 항공과 교통은 각자</small></dd></div>
+      <div class="plate__row"><dt>정원</dt><dd>선착순 20명<small>신청서 순서로 · 12월 30일(수) 마감 · <b>5~6명만 모여도 갑니다</b></small></dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ══════════ 관음사 ══════════ -->
+<div class="divider"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8A6039" stroke-width="1.3"><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="9"/></svg></div>
+<section>
+  <h2 class="sec-title">관음사는 어떤 절인가</h2>
+  <p class="sec-sub">한라산이 품은, 제주 불교의 다시 피어난 자리</p>
+  <div class="letter">
+    <p>한라산 북쪽 기슭, <b>해발 660m</b>에 자리한 대한불교조계종 <b>제23교구 본사</b>입니다.
+    제주 안의 여러 절을 아우르는 큰절입니다.</p>
+    <p>조선 시대에 제주의 절들이 거의 사라진 뒤, <b>1908년 안봉려관 스님</b>이 굴에서 수행하며
+    이 절을 다시 일으켰다고 전합니다. 그 수행처가 지금의 <b>관음굴</b>이고,
+    저녁 자유 시간에 그 앞에 앉아 볼 수 있습니다.</p>
+    <p class="letter__quote">4·3의 시간에는<br>절이 불타는 아픔도 겪었습니다.</p>
+    <p>그 뒤 한 채씩 다시 세워 지금의 모습이 되었습니다. 일주문에서 절까지 이어지는 길에는
+    돌부처들이 줄지어 서 있고, 바로 옆으로 <b>한라산 관음사 탐방로</b>가 시작됩니다.
+    운이 좋으면 숲에서 <b>노루</b>를 만납니다.</p>
+    <div class="relics">
+      <span class="relic"><b>조계종</b>제23교구 본사</span>
+      <span class="relic"><b>1908년</b>안봉려관 스님 중창</span>
+      <span class="relic"><b>관음굴</b>저녁 명상 자리</span>
+    </div>
+  </div>
+  <figure class="hall">
+    <img src="assets/gw-yard.jpg" alt="연등이 걸린 관음사 마당과 전각들" loading="lazy">
+    <figcaption>
+      <b>연등 아래 마당, 그 뒤로 한라산 숲</b>
+      <span>숨을 쉬는 것만으로 쉬어지는 자리</span>
+    </figcaption>
+  </figure>
+</section>
+
+<!-- ══════════ 이런 하룻밤 ══════════ -->
+<div class="divider"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8A6039" stroke-width="1.3"><path d="M12 2 C15 8 15 11 12 14 C9 11 9 8 12 2Z"/><path d="M12 22 C9 16 9 13 12 10 C15 13 15 16 12 22Z"/></svg></div>
+<section>
+  <h2 class="sec-title">이런 하룻밤입니다</h2>
+  <p class="sec-sub">절이 준비한 하룻밤에, 우리는 함께 참여합니다.</p>
+  <div class="cards">
+    <article class="card">
+      <span class="card__num">01</span>
+      <h3>아무것도 하지 않아도 됩니다</h3>
+      <p><b>휴식형</b>이라 새벽 · 저녁 예불도 자유입니다.
+      공양 시간만 지키면 나머지는 내 시간입니다.
+      한 해를 달려온 몸을 그냥 쉬게 둡니다.</p>
+    </article>
+    <article class="card">
+      <span class="card__num">02</span>
+      <h3>관음굴 명상, 숲길 걷기</h3>
+      <p>저녁에는 <b>관음굴 앞에서 명상</b>, 아침에는 <b>한라선원까지 걷기 명상</b>.
+      해발 650m의 찬 공기를 천천히 들이쉽니다.</p>
+    </article>
+    <article class="card">
+      <span class="card__num">03</span>
+      <h3>따로 또 같이</h3>
+      <p>진행은 <b>관음사</b>가 하고, 우리는 같은 날 예약해 <b>함께 참여</b>합니다.
+      같은 공양을 먹고 같은 숲길을 걷되, 각자의 쉼을 존중합니다.
+      운이 좋으면 숲에서 <b>노루</b>를 만납니다.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ══════════ 일정 ══════════ -->
+<div class="divider"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8A6039" stroke-width="1.3"><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="9"/></svg></div>
+<section>
+  <h2 class="sec-title">프로그램 일정</h2>
+  <p class="sec-sub">관음사 휴식형 「[1박 2일] 온전히 나를 위한 쉼!」 — 절 일정 그대로 따라갑니다</p>
+  <div class="days">
+    <div class="day">
+      <div class="day__h"><span class="day__n">1일차</span><span class="day__d">1월 9일(토)</span></div>
+      <div class="prog">
+        <div class="prog__row prog__row--go"><div class="prog__t">~11:30</div><div class="prog__n">제주공항 도착 <small>항공은 각자 · 공항에서 모여 함께 이동</small></div></div>
+        <div class="prog__row"><div class="prog__t">14:00</div><div class="prog__n">관음사 도착</div></div>
+        <div class="prog__row"><div class="prog__t">14:00~15:00</div><div class="prog__n">사찰 안내 및 방사 배정</div></div>
+        <div class="prog__row"><div class="prog__t">15:00~18:00</div><div class="prog__n">자유 시간 <small>사찰 안 걷기 명상</small></div></div>
+        <div class="prog__row"><div class="prog__t">18:00~18:30</div><div class="prog__n">저녁 공양 <small>공양실</small></div></div>
+        <div class="prog__row"><div class="prog__t">19:00~19:30</div><div class="prog__n">저녁 예불 <small>자율 · 대웅전</small></div></div>
+        <div class="prog__row prog__row--hi"><div class="prog__t">19:30~21:00</div><div class="prog__n">자유 시간 <small>관음굴 명상</small></div></div>
+        <div class="prog__row"><div class="prog__t">21:00~04:00</div><div class="prog__n">소등 · 취침</div></div>
+      </div>
+    </div>
+    <div class="day">
+      <div class="day__h"><span class="day__n">2일차</span><span class="day__d">1월 10일(일)</span></div>
+      <div class="prog">
+        <div class="prog__row"><div class="prog__t">04:00~04:30</div><div class="prog__n">새벽 예불 <small>자율 · 대웅전</small></div></div>
+        <div class="prog__row"><div class="prog__t">04:30~06:00</div><div class="prog__n">휴식</div></div>
+        <div class="prog__row"><div class="prog__t">06:00~06:30</div><div class="prog__n">아침 공양 <small>공양실</small></div></div>
+        <div class="prog__row prog__row--hi"><div class="prog__t">06:30~08:00</div><div class="prog__n">자유 시간 <small>한라선원까지 걷기 명상</small></div></div>
+        <div class="prog__row"><div class="prog__t">09:00~10:00</div><div class="prog__n">소감문 쓰기 · 방사 청소</div></div>
+        <div class="prog__row"><div class="prog__t">10:00</div><div class="prog__n">퇴실</div></div>
+        <div class="prog__row prog__row--go"><div class="prog__t">10:00~</div><div class="prog__n">자유 해산 <small>함께 빌린 차로 공항까지 · 오후 비행기 권함</small></div></div>
+      </div>
+    </div>
+  </div>
+  <p class="prog__note">※ 절 일정은 템플스테이 예약 사이트(2026년 12월 19일 확인) 그대로이며, 사찰 사정에 따라 바뀔 수 있습니다.</p>
+</section>
+
+<!-- ══════════ 참가비 ══════════ -->
+<div class="divider"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8A6039" stroke-width="1.3"><path d="M12 2 C15 8 15 11 12 14 C9 11 9 8 12 2Z"/><path d="M12 22 C9 16 9 13 12 10 C15 13 15 16 12 22Z"/></svg></div>
+<section>
+  <h2 class="sec-title">참가비</h2>
+  <p class="sec-sub">1인 기준 · 회원·비회원 구분 없이 같습니다 · <b>절에 직접</b> 냅니다</p>
+  <div class="cost">
+    <div class="cost__row"><span>템플스테이 참가비<small>관음사 정가(성인) · 1박 · 저녁과 아침 공양 · 절 프로그램 · 동아리 회원이 아니어도 함께할 수 있습니다</small></span><b>70,000원</b></div>
+    <div class="cost__row"><span>항공 · 제주 안 이동<small>항공은 각자 · 제주에서는 차를 빌려 함께 다니고 비용은 탄 사람끼리 나눕니다(인원이 정해지면 안내)</small></span><b>별도</b></div>
+    <div class="cost__row cost__total"><span>1인 합계 (항공 · 이동 빼고)</span><b>70,000원</b></div>
+  </div>
+  <div class="bank">
+    <div class="bank__k">예약과 입금</div>
+    <div class="bank__v"><b>템플스테이 예약 사이트에서 각자</b><span>관음사 · 휴식형 · 1월 9일(토) · 7만원을 절에 입금</span></div>
+    <p class="bank__note">① 아래 <b>동아리 신청서</b>를 먼저 내고 → ② <a href="https://www.templestay.com/fe/MI000000000000000062/reserve/view.do?templestaySeq=25626&amp;templeBookMarkId=Gwaneumsa_jj" target="_blank" rel="noopener"><b>관음사 템플스테이 예약 화면</b></a>에서 1월 9일을 예약한 뒤 안내대로 입금하세요.
+    <b>절은 입금 순서로 자리를 잡으니</b> 신청하신 날 예약까지 마쳐 주세요. 예약이 어려우면 신청서에 「도와주세요」를 고르시면 연락드립니다.</p>
+  </div>
+  <div class="refund">
+    <b>취소와 환불</b>
+    <ul>
+      <li>절에 직접 낸 참가비라 <b>절 규정</b>을 따릅니다: <b>이용일 5일 전(1월 4일)까지</b> 취소하면 전액 돌려받습니다.</li>
+      <li>그 뒤로는 환불이 안 되고 <b>날짜 변경</b>만 됩니다. 취소는 예약 사이트에서 하시고, 동아리 문의에도 알려 주세요.</li>
+      <li>항공권 취소 수수료는 각자 확인해 주세요.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ══════════ 준비물 ══════════ -->
+<section style="margin-top:22px">
+  <h2 class="sec-title">준비물</h2>
+  <p class="sec-sub">짐은 가볍게, <b style="color:var(--maple)">옷은 따뜻하게</b> — 산 중턱이라 시내보다 훨씬 춥습니다.</p>
+  <div class="pack">
+    <div class="pack__row"><span class="pack__ic">🧴</span><span class="pack__b"><b>세면도구 · 수건</b><span>절에는 <strong>비누와 치약만</strong> 있습니다. 샴푸 · 린스 · 칫솔은 챙겨 오세요.</span></span></div>
+    <div class="pack__row"><span class="pack__ic">🧥</span><span class="pack__b"><b>방한용품</b><span>두꺼운 외투, 장갑, 목도리, 내복. 새벽 예불과 걷기 명상은 밖입니다.</span></span></div>
+    <div class="pack__row"><span class="pack__ic">🥾</span><span class="pack__b"><b>편한 운동화 · 아이젠</b><span>눈이나 얼음이 있을 수 있어 <strong>필요하면 아이젠</strong>을 챙기세요(절 안내).</span></span></div>
+    <div class="pack__row"><span class="pack__ic">🧦</span><span class="pack__b"><b>양말 · 개인 컵(텀블러)</b><span>절에서 <strong>꼭 챙기라고</strong> 당부한 두 가지입니다. 맨발은 삼가 주세요.</span></span></div>
+    <div class="pack__row"><span class="pack__ic">💊</span><span class="pack__b"><b>상비약</b><span>복용 중인 약이 있다면 잊지 마세요. 가까운 약국이 없습니다.</span></span></div>
+  </div>
+  <p class="prog__note">※ 민소매 · 짧은 반바지는 삼가 주세요(절 안내).</p>
+</section>
+
+<!-- ══════════ 오시는 길 ══════════ -->
+<div class="divider"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8A6039" stroke-width="1.3"><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="9"/></svg></div>
+<section>
+  <h2 class="sec-title">오시는 길</h2>
+  <p class="sec-sub">토요일 14시까지 관음사. 제주공항에서 모여 차 한 대로 함께 갑니다.</p>
+  <div class="way">
+    <div class="wcard">
+      <div class="wcard__k">장소</div>
+      <div class="wcard__v">제주 한라산 관음사<small>제주특별자치도 제주시 산록북로 660</small></div>
+      <a class="addr" href="https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%20%EA%B4%80%EC%9D%8C%EC%82%AC" target="_blank" rel="noopener">
+        <svg class="ico" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="nmap" x1="50" y1="6" x2="50" y2="96" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1E7BF0"/><stop offset=".55" stop-color="#12B0A0"/><stop offset="1" stop-color="#03C75A"/></linearGradient></defs><path fill="url(#nmap)" d="M50 5C26.3 5 7 23.9 7 47.2c0 12.4 6.5 23.3 14.6 32.4 6.6 7.4 14.4 13.7 20.6 18.5a12 12 0 0 0 15.6 0c6.2-4.8 14-11.1 20.6-18.5C86.5 70.5 93 59.6 93 47.2 93 23.9 73.7 5 50 5Z"/><path fill="#fff" d="M33 25h12.5l12 20V25H70v37H57.5l-12-20v20H33z"/></svg>
+        <span class="addr__t">네이버지도에서 열기</span>
+      </a>
+    </div>
+    <div class="wcard">
+      <div class="wcard__k">항공</div>
+      <div class="wcard__v">각자 예약 · 토요일 오전에 도착
+        <small><b>가는 날</b> 토요일 11시 30분 전 제주공항 도착을 권합니다.<br>
+        <b>오는 날</b> 일요일 10시 퇴실이니 <b>오후 1시 이후</b> 비행기가 여유롭습니다.</small></div>
+    </div>
+    <div class="wcard">
+      <div class="wcard__k">택시</div>
+      <div class="wcard__v">제주공항 → 관음사 <b>약 1만 5천 원</b>
+        <small>제주대학교에서 차로 5분 거리입니다(절 안내).
+        <b>네 명이 합승하면 한 사람 4천 원 정도</b> — 도착 시간이 비슷한 분끼리 채팅방에서 모읍니다.</small></div>
+    </div>
+    <div class="wcard">
+      <div class="wcard__k">버스</div>
+      <div class="wcard__v">공항 <b>365번</b>(제주대 방향) → 제주대 <b>475번</b> 환승
+        <small><b>관음사 입구</b> 정류장에서 내리면 주차장과 일주문이 바로 보이고, 걸어서 5분이면 절입니다.<br>
+        475번은 <b>약 1시간에 한 대</b>라, 시간이 빠듯하면 택시를 타세요.</small></div>
+    </div>
+    <div class="wcard">
+      <div class="wcard__k">렌터카</div>
+      <div class="wcard__v">내비에 <b>‘관음사’</b> 또는 산록북로 660
+        <small>일주문 앞 주차장에 세웁니다. 눈이 오면 산길이 미끄러우니 겨울 장비를 확인하세요.</small></div>
+    </div>
+    <div class="wcard">
+      <div class="wcard__k">문의</div>
+      <div class="wcard__v"><a href="tel:01055831623" style="text-decoration:none">김만영 010-5583-1623</a><small>소울라이즈 회장 · 카톡으로 편하게 물어보세요</small></div>
+      <div class="wcard__split">
+        <div class="wcard__k">관음사</div>
+        <div class="wcard__v"><a href="tel:01052198561" style="text-decoration:none">010-5219-8561</a><small>템플스테이 · 9시~18시(점심 11:30~13:00 빼고)</small></div>
+      </div>
+    </div>
+    <div class="carpool">
+      <b>✈️ 제주에서 모여 함께 움직여요</b>
+      <p>신청서에 <b>제주 도착 · 출발 비행기 시간</b>을 적어 주세요. 제주공항에서 모여 <b>차 한 대를 빌려 함께</b> 관음사로 가고,
+      둘째 날 퇴실 뒤에도 같이 다니다가 <b>비행기 시간에 맞춰 공항</b>으로 갑니다. 시간이 맞지 않는 분은
+      <b>오픈채팅방</b>에서 택시 합승을 모읍니다.</p>
+      <div class="chatbox">
+        <div class="chatbox__row"><span>채팅방 주소</span><b class="pending" id="chatUrl">개설 후 안내 예정</b></div>
+        <div class="chatbox__row"><span>참여 코드</span><b class="pending" id="chatCode">개설 후 안내 예정</b></div>
+      </div>
+      <p class="carpool__note">신청을 마치시면 채팅방 주소를 안내해 드립니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 신청 ══════════ -->
+<div class="divider"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8A6039" stroke-width="1.3"><path d="M12 2 C15 8 15 11 12 14 C9 11 9 8 12 2Z"/><path d="M12 22 C9 16 9 13 12 10 C15 13 15 16 12 22Z"/></svg></div>
+<section id="apply">
+  <div class="apply">
+    <h2>새해, 같이 가시겠어요?</h2>
+    <p>관음사 템플스테이에 소울라이즈가 함께 갑니다. 자리는 20석, 5~6명만 모여도 갑니다.</p>
+    <span class="pill">12월 30일(수) 마감 · 선착순 20명</span>
+    <a class="btn btn--pending" id="applyBtn" href="#apply">신청 링크 준비 중</a>
+    <p class="apply__note">
+      20명이 차면 <b>예약대기 5명</b>까지 받습니다. 예약대기는 절 예약을 아직 하지 마시고, 자리가 나면 순서대로 연락드립니다.<br>
+      신청서에는 이름 · 연락처 · 성별 · 회원 여부 · 제주 도착과 출발 시간을 적습니다. 신청서를 낸 뒤 <b>절 예약 사이트에서 예약과 입금</b>까지 마쳐 주세요.
+    </p>
+  </div>
+</section>
+
+</main>
+
+<!-- ══════════ 푸터 ══════════ -->
+<footer>
+  <div class="wrap">
+    <dl class="orgs">
+      <div class="org"><dt>함께 가는 모임</dt><dd><b>소울라이즈 SOULRISE</b>원광디지털대학교 요가명상학과 요가문화 동아리</dd></div>
+      <div class="org"><dt>프로그램</dt><dd><b>제주 한라산 관음사 템플스테이</b>휴식형 「온전히 나를 위한 쉼」 · 진행은 관음사</dd></div>
+    </dl>
+    <div class="logos">
+      <img src="assets/logo-wdu-yoga.png" alt="원광디지털대학교 요가명상학과">
+      <img class="sr" src="assets/logo-soulrise.png" alt="SOULRISE">
+    </div>
+    <p class="fine">2027년 1월 9일(토) ~ 10일(일) · 1박 2일<br>제주특별자치도 제주시 산록북로 660<br>사진: Grapesurgeon, 베르니사주 · 위키미디어 공용 · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ko" target="_blank" rel="noopener" style="color:inherit">CC BY-SA 4.0</a></p>
+  </div>
+</footer>
+
+<!-- ══════════ 모바일 고정 CTA ══════════ -->
+<div class="sticky">
+  <div class="sticky__info">
+    <div class="sticky__d">12/30 마감 · 선착순 20명</div>
+    <div class="sticky__t">1.9(토)~10(일) · 7만원</div>
+  </div>
+  <a class="sticky__btn" href="#apply">신청하기</a>
+</div>
+<script>
+(function () {
+  /* 대문 사진 롤링 */
+  (function () {
+    var box = document.getElementById('carousel');
+    if (!box) return;
+    var imgs = [].slice.call(box.querySelectorAll('.slides img'));
+    var dots = document.getElementById('dots');
+    var cap  = document.getElementById('heroCap');
+    var i = 0, timer = null;
+    var INTERVAL = 4500;
+
+    imgs.forEach(function (_, n) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', (n + 1) + '번째 사진');
+      if (n === 0) b.className = 'on';
+      b.addEventListener('click', function () { show(n); restart(); });
+      dots.appendChild(b);
+    });
+
+    function show(n) {
+      i = (n + imgs.length) % imgs.length;
+      imgs.forEach(function (im, k) { im.classList.toggle('on', k === i); });
+      [].forEach.call(dots.children, function (d, k) { d.classList.toggle('on', k === i); });
+      if (cap) {
+        cap.style.opacity = 0;
+        setTimeout(function () {
+          cap.textContent = imgs[i].dataset.cap || '';
+          cap.style.opacity = 1;
+        }, 200);
+      }
+    }
+    function next()    { show(i + 1); }
+    function start()   { if (!timer) timer = setInterval(next, INTERVAL); }
+    function stop()    { clearInterval(timer); timer = null; }
+    function restart() { stop(); start(); }
+
+    /* 다른 탭으로 가면 멈춤 (배터리 절약) */
+    document.addEventListener('visibilitychange', function () {
+      document.hidden ? stop() : start();
+    });
+
+    window.__carousel = { show:show, next:next, start:start, stop:stop,
+                          state:function(){ return {i:i, running:!!timer}; } };
+
+    /* 스와이프 */
+    var x0 = null;
+    box.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; stop(); }, {passive:true});
+    box.addEventListener('touchend', function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 40) show(i + (dx < 0 ? 1 : -1));
+      x0 = null; start();
+    }, {passive:true});
+
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) start();
+  })();
+
+  var FORM_URL = '', CHAT_URL = '', CHAT_CODE = '';
+  if (FORM_URL) {
+    var b = document.getElementById('applyBtn');
+    b.href = FORM_URL; b.target = '_blank'; b.rel = 'noopener';
+    b.textContent = '참가 신청하기'; b.classList.remove('btn--pending');
+    var s = document.querySelector('.sticky__btn');
+    s.href = FORM_URL; s.target = '_blank'; s.rel = 'noopener';
+  }
+  var cu = document.getElementById('chatUrl');
+  if (CHAT_URL && cu) {
+    cu.classList.remove('pending'); cu.innerHTML = '';
+    var a = document.createElement('a'); a.href = CHAT_URL; a.target = '_blank'; a.rel = 'noopener';
+    a.textContent = CHAT_URL; a.style.color = 'inherit'; cu.appendChild(a);
+  }
+  var cc = document.getElementById('chatCode');
+  if (cc && CHAT_CODE) { cc.classList.remove('pending'); cc.textContent = CHAT_CODE; }
+  else if (cc && CHAT_URL) { cc.textContent = '코드 없이 바로 입장'; }
+})();
+</script>
+</body>
+</html>
